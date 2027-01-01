@@ -22,7 +22,8 @@
               "ZxW_TabContainer": "./modules/zxw-mvc/ZxW_TabContainer.js",
               "ZxW_Annotation": "./modules/zxw-mvc/ZxW_Annotation.js",
               "ZxW_Toolbar": "./modules/zxw-mvc/ZxW_Toolbar.js",
-              "ZxW_TextEditor": "./modules/zxw-mvc/ZxW_TextEditor.js"
+              "ZxW_TextEditor": "./modules/zxw-mvc/ZxW_TextEditor.js",
+              "ZJWGI_Version": "./modules/zjw-generic-instructions/scripts/version.js"
             }
           }
       </script>
@@ -44,18 +45,18 @@
     import * as ZxW_GUI from "ZxW_GUI";
     import * as Rubric from "./modules/zjw-generic-instructions/scripts/Rubric.js";
     import * as CAW from "./modules/zjw-generic-instructions/scripts/ClassAssignmentWartell.js";
+    import assignment from './assignment.json' with { type: 'json' };
+    
+    const DEV_BUILD=assignment.devBuild;
 
-    //const DEV_BUILD = true;
-    const DEV_BUILD=false;
-
-    class App extends ZxW_GUI.DefaultApplication {
+    class App extends CAW.App  {
       constructor() { super(); }
     }
     let app = new App()
     await ZxW_GUI.DefaultApplication.fetchUserDocument(app, "main.zxw-doc.html");
 
     window.BreadCrumb = Rubric.BreadCrumb;
-    CAW.main(200, !DEV_BUILD, 2);
+    CAW.main(assignment.points, !DEV_BUILD, assignment.name, assignment.headingStartLevel);
 
 
     window.Visibility_Toggle = CAW.Visibility_Toggle;
@@ -128,20 +129,8 @@
           `location: ${document.location}, state: ${JSON.stringify(event.state)}`
         );
       });
+
   </script>
-  <script type="application/json" id="AssignmentName">
-      {
-          "AssignmentName" :
-          {
-              "courseNumber" : "3120",
-              "number" : "t1",
-              "numberLongDir" : "3120-t1-git-tutorial",
-              "name" : "git-tutorial",
-              "gitServerOptionA": "git.zacharywartell.net",
-              "gitServerOptionB": "cci-git.charlotte.edu"
-          }
-      }
-    </script>
   <!-- END:  ZJW Generic Instruction <head> -->
 </head>
 
