@@ -31,7 +31,7 @@
 
   <!-- BEGIN:  ZJW Generic Instructions <head> -->
   <link href="modules/zjw-generic-instructions/css/ClassAssignmentWartell.css" rel="stylesheet" type="text/css">
-  <link href="modules/zxw-mvc/numbered-headings-alpha.css" rel="stylesheet" type="text/css">
+  <link href="modules/zxw-mvc/numbered-headings-alpha-v2.css" rel="stylesheet" type="text/css">
   <link href="modules/zjw-generic-instructions/css/GUI.css" rel="stylesheet" type="text/css">
   <link href="modules/zjw-generic-instructions/css/generic_instructions.css" rel="stylesheet" type="text/css">
   <link media="print" href="modules/zjw-generic-instructions/css/generic_instructions-print.css" rel="stylesheet"
@@ -56,7 +56,8 @@
     await ZxW_GUI.DefaultApplication.fetchUserDocument(app, "main.zxw-doc.html");
 
     window.BreadCrumb = Rubric.BreadCrumb;
-    CAW.main(assignment.points, !DEV_BUILD, assignment.name, assignment.headingStartLevel);
+    console.log("assignment:", assignment);
+    CAW.main(assignment.points, !DEV_BUILD, assignment.name, 2);//assignment.headingStartLevel);
 
 
     window.Visibility_Toggle = CAW.Visibility_Toggle;
