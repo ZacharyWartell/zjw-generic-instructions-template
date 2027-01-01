@@ -1,0 +1,21 @@
+{
+    "name": "zjw-generic-instructinos-template",
+    "short_name": "zjw-generic-instructinos-template",
+    "version": "1.1.121",
+    "description": "",
+    //"start_url": "https://webpages.charlotte.edu/zwartell/Teaching/Git%20Tutorial/index.html",
+    "start_url": "https://127.0.0.1:8082/",
+    "theme_color": "#eeffee",
+    "background_color": "#eeffee",
+    "display": "standalone",
+    "icons": [
+        {
+        "src": "icons/icon48.png",
+        "sizes": "48x48"
+        },
+        {
+        "src": "icons/icon144.png",
+        "sizes": "144x144"
+        }      
+    ]
+}
