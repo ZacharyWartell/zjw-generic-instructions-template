@@ -1,0 +1,14 @@
+{
+    "name" :
+    {
+        "courseNumber" : "3120",
+        "number" : "t1",
+        "numberLongDir" : "3120-t1-git-tutorial",
+        "name" : "git-tutorial",
+        "gitServerOptionA": "git.zacharywartell.net",
+        "gitServerOptionB": "cci-git.charlotte.edu"
+    },
+    "points":200,
+    "headingStartLevel":2,
+    "devBuild" : false
+}
