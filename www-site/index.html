@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="content-type" content="text/html; charset=utf-8">  
-  <title>ZJW Genertic Instruction - Example Assignment Description</title>
+  <title>ZJW Generic Instruction - Example Assignment Description</title>
 
   <link rel="manifest" crossorigin="use-credentials" href="manifest.json">
   <link rel="shortcut icon" type="image/png" href="icons/icon48.png">
@@ -22,6 +22,7 @@
               "ZxW_TabContainer": "./modules/zxw-mvc/ZxW_TabContainer.js",
               "ZxW_Annotation": "./modules/zxw-mvc/ZxW_Annotation.js",
               "ZxW_Toolbar": "./modules/zxw-mvc/ZxW_Toolbar.js",
+              "ZxW_MainWindow": "./modules/zxw-mvc/ZxW_MainWindow.js",
               "ZxW_TextEditor": "./modules/zxw-mvc/ZxW_TextEditor.js",
               "ZJWGI_Version": "./modules/zjw-generic-instructions/scripts/version.js"
             }
@@ -135,86 +136,69 @@
   <!-- END:  ZJW Generic Instruction <head> -->
 </head>
 
-<body>
-  <!--  
-    <div class="window-container"> </div>
-    -->
-  <div class="window-container">
-    <header>
-    <div class="toolbar" id="Toolbar">
-      <div class="Menu">
-        <button id="help" class="DocButton" onclick='window.open("modules/zjw-generic-instructions/html/Help.html");'>
-          Help </button>
+<body>  
+  <div class="toolbar" id="Toolbar">
+    <div class="Menu">
+      <button id="help" class="DocButton" onclick='window.open("modules/zjw-generic-instructions/html/Help.html");'>
+        Help </button>
+      <b>|</b>
+      <div class="DocButton">
+        <input name="Beta_Mode" id="Beta_Mode" type="checkbox">
+        <label for="Beta_Mode">Beta Mode</label>
+      </div>
+
+      <div id="BetaModeGUI" style="display:inherit;">
+        <div class="DocButton"> <button id="Question" class="DocButton" disabled="true">Q&amp;A</button>
+          <span>Post question on <br>
+            selected text <a target="_blank" href="html/Help.html#DocButton_Question">(more)</a>
+          </span>
+        </div>
         <b>|</b>
         <div class="DocButton">
-          <input name="Beta_Mode" id="Beta_Mode" type="checkbox">
-          <label for="Beta_Mode">Beta Mode</label>
+          <button id="GoogleGroupButton" class="DocButton" disabled="true"
+            onclick="window.open('https://groups.google.com/a/uncc.edu/g/computer-graphics-wartell-group','_blank')">Google
+            Group</button>
+          <span>Open tab with class Google Group <br>
+            <!-- <a target="_blank" href="html/help.html#DocButton_Question">(more)</a> -->
+          </span>
         </div>
-
-        <div id="BetaModeGUI" style="display:inherit;">
-          <div class="DocButton"> <button id="Question" class="DocButton" disabled="true">Q&amp;A</button>
-            <span>Post question on <br>
-              selected text <a target="_blank" href="html/Help.html#DocButton_Question">(more)</a>
-            </span>
-          </div>
-          <b>|</b>
-          <div class="DocButton">
-            <button id="GoogleGroupButton" class="DocButton" disabled="true"
-              onclick="window.open('https://groups.google.com/a/uncc.edu/g/computer-graphics-wartell-group','_blank')">Google
-              Group</button>
-            <span>Open tab with class Google Group <br>
-              <!-- <a target="_blank" href="html/help.html#DocButton_Question">(more)</a> -->
-            </span>
-          </div>
-          <b>||</b>
-          <div class="DocButton">
-            <button id="back" class="DocButton" disabled="true">🡰</button>
-            <span>Navigate Back <a href="html/help.html#DocButton_back"></a>
-            </span>
-          </div>
-          <div class="DocButton">
-            <button id="forward" class="DocButton" disabled="true">🡲</button>
-            <span>Navigate Forward <a href="html/help.html#DocButton_forward"></a>
-            </span>
-          </div>
-          <b>||</b>
-          <div>
-            <input name="Instructor_Mode" id="Instructor_Mode" type="checkbox" disabled="true"> <label
-              for="Instructor_Mode">TA Mode</label> <b>|</b>
-            |
-            <!--
-                          <a href="mailto:computer-graphics-wartell-group@uncc.edu">mail test</a>                                  <a id="SendComment" target="_blank" href="">Send Comment</a>                     <a target="_blank" href="https://mail.google.com/mail/u/0/#inbox?compose=new">mail test #2 </a>                      -->
-            <button id="fileMenu" disabled="disabled"
-              onclick="document.getElementById('fileSubMenu').hidden=false;">Rubric</button>
-            <ul id="fileSubMenu" class="SubMenu" hidden="">
-              <li> <input id="loadFile" name="loadFile" accept="/html" type="file">
-              </li>
-              <li><button id="Export">Export</button></li>
-              <li><button id="exportAll">Download</button></li>
-            </ul>
-          </div>
+        <b>||</b>
+        <div class="DocButton">
+          <button id="back" class="DocButton" disabled="true">🡰</button>
+          <span>Navigate Back <a href="html/help.html#DocButton_back"></a>
+          </span>
+        </div>
+        <div class="DocButton">
+          <button id="forward" class="DocButton" disabled="true">🡲</button>
+          <span>Navigate Forward <a href="html/help.html#DocButton_forward"></a>
+          </span>
+        </div>
+        <b>||</b>
+        <div>
+          <input name="Instructor_Mode" id="Instructor_Mode" type="checkbox" disabled="true"> <label
+            for="Instructor_Mode">TA Mode</label> <b>|</b>
+          |
+          <!--
+                        <a href="mailto:computer-graphics-wartell-group@uncc.edu">mail test</a>                                  <a id="SendComment" target="_blank" href="">Send Comment</a>                     <a target="_blank" href="https://mail.google.com/mail/u/0/#inbox?compose=new">mail test #2 </a>                      -->
+          <button id="fileMenu" disabled="disabled"
+            onclick="document.getElementById('fileSubMenu').hidden=false;">Rubric</button>
+          <ul id="fileSubMenu" class="SubMenu" hidden="">
+            <li> <input id="loadFile" name="loadFile" accept="/html" type="file">
+            </li>
+            <li><button id="Export">Export</button></li>
+            <li><button id="exportAll">Download</button></li>
+          </ul>
         </div>
       </div>
     </div>
-    </header>
-    <div class="main-container">
-      <!-- disabled:  having problems getting HTML flexbox layout to open sidebar initially to show fit-content and still allow the sidebar to be shrunk
-          using CSS resize.      
-          
-        -->
-
-      <div id="side-nav-bar" class="side_nav_bar">
-        <div></div>
-      </div>
-      <div class="main-content" id="Content">
-
-        <div id="UserDocument">
-        </div>
-      </div>
-      <!--
-          <div class="side-read-bar">          <iframe src="https://developer.mozilla.org/en-US/html/Web/JavaScript/Guide/Expressions_and_Operators">          </iframe>        </div>                      -->
+  </div>  
+  <div class="main-container" id="MainContainer">
+    <div id="side-nav-bar" class="side_nav_bar">
+      <div></div>
     </div>
-  </div>
+    <div id="UserDocument">
+    </div>
+  </div>  
   <template id="SectionRubricTemplate" data-version="1.0">
     <table class="SectionRubric">
       <tbody>
